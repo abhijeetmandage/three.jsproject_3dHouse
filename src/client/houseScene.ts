@@ -1,6 +1,8 @@
 import * as THREE from "three";
 
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"; 
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+
+import { createGroundFloor } from "./house";
 
 const scene=new THREE.Scene();
 
@@ -117,6 +119,42 @@ scene.add(
     ground
 );
 
+//foundation
+const foundationGeometry =
+    new THREE.BoxGeometry(
+        18,     // width
+        0.3,    // height
+        12.3008      // depth
+    );
+
+const foundationMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0xc2a878
+    });
+
+const foundation =
+    new THREE.Mesh(
+        foundationGeometry,
+        foundationMaterial
+    );
+
+foundation.position.set(
+    0,
+    0.2,
+    0
+);
+
+foundation.castShadow = true;
+
+foundation.receiveShadow = true;
+
+scene.add(
+    foundation
+);
+
+createGroundFloor(scene);
+
+
 function animate(): void {
 
     requestAnimationFrame(animate);
@@ -130,3 +168,20 @@ function animate(): void {
 }
 
 animate();
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        camera.aspect =
+            window.innerWidth /
+            window.innerHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+        );
+    }
+);
